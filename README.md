@@ -2,6 +2,8 @@
 
 NextChamp is a full-stack web app for running creative contests. Creators publish contests, users pay an entry fee and submit their work, and creators pick the winner. Admins approve contests and manage users.
 
+**Live site:** https://nextchamp.onrender.com
+
 ## Features
 
 - Sign in with email and password or with Google (Firebase Authentication)
