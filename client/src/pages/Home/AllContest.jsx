@@ -271,7 +271,9 @@ const AllContest = () => {
           </>
         ) : (
           <div className="text-center py-24 text-gray-500 text-xl">
-            {type
+            {isLoading
+              ? "Loading contests..."
+              : type
               ? "No contests in this category right now."
               : "No approved contests available right now."}
           </div>

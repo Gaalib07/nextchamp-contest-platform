@@ -62,8 +62,10 @@ const Privacy = () => {
       <InfoSection title="Data kept in your browser">
         <p>
           Your browser keeps your sign-in and your dark mode choice, so you stay
-          signed in between visits. Logging out removes the sign-in. NextChamp
-          itself doesn't use advertising or tracking cookies.
+          signed in between visits. Logging out removes the sign-in. Details you
+          save on your My Profile page also stay in your browser, even after you
+          log out, until you clear your browser data. NextChamp itself doesn't
+          use advertising or tracking cookies.
         </p>
       </InfoSection>
 
