@@ -17,7 +17,8 @@ admin.initializeApp({
 app.use(express.json());
 app.use(cors());
 
-const verifyFBToken = async (req, res, next) => {
+// Signs in the caller, whether or not they have confirmed their email yet
+const verifyNewUser = async (req, res, next) => {
   const token = req.headers.authorization?.split(" ")[1];
   if (!token) {
     return res.status(401).send({ message: "unauthorized access" });
@@ -25,12 +26,22 @@ const verifyFBToken = async (req, res, next) => {
   try {
     const decoded = await admin.auth().verifyIdToken(token);
     req.decoded_email = decoded.email;
+    req.email_verified = decoded.email_verified;
   } catch (error) {
     return res.status(401).send({ message: "unauthorized access" });
   }
 
   next();
 };
+
+// Roles and private data belong to an email address, so its owner must be proven
+const verifyFBToken = (req, res, next) =>
+  verifyNewUser(req, res, () => {
+    if (!req.email_verified) {
+      return res.status(403).send({ message: "Please verify your email first" });
+    }
+    next();
+  });
 
 // Only copy the fields a creator is allowed to set
 const contestFields = [
@@ -111,6 +122,9 @@ async function run() {
       }
       try {
         const decoded = await admin.auth().verifyIdToken(token);
+        if (!decoded.email_verified) {
+          return next();
+        }
         req.decoded_email = decoded.email;
       } catch (error) {
         return next();
@@ -154,7 +168,7 @@ async function run() {
     });
 
     // New accounts always start as "user". Only an admin can change a role.
-    app.post("/users", verifyFBToken, async (req, res) => {
+    app.post("/users", verifyNewUser, async (req, res) => {
       const email = req.decoded_email;
       const existingUser = await userCollection.findOne({ email });
       if (existingUser) {

@@ -9,7 +9,7 @@ import axios from "axios";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 
 const Register = () => {
-  const { createUser, updateUser, googleAuthProvider } =
+  const { createUser, updateUser, googleAuthProvider, verifyEmail, logOut } =
     useContext(AuthContext);
 
   const navigate = useNavigate();
@@ -57,16 +57,17 @@ const Register = () => {
       };
       await axiosSecure.post("/users", user);
 
-      // Success feedback
-      Swal.fire({
-        icon: "success",
-        title: "Registration Successful!",
-        timer: 1500,
-        showConfirmButton: false,
-      });
+      // The account can be used once the email is confirmed
+      await verifyEmail();
+      await logOut();
+      Swal.fire(
+        "Registration Successful!",
+        "Open the link we sent to your email, then log in.",
+        "success"
+      );
 
       reset();
-      navigate("/home");
+      navigate("/login");
     } catch (err) {
       console.log(err);
       Swal.fire("Error", "Registration failed!", "error");

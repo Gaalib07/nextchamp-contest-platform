@@ -8,7 +8,7 @@ import Swal from "sweetalert2";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 
 const Login = () => {
-  const { loginUser, googleAuthProvider } = useContext(AuthContext);
+  const { loginUser, googleAuthProvider, verifyEmail, logOut } = useContext(AuthContext);
   const navigate = useNavigate();
 
   const {
@@ -22,16 +22,26 @@ const Login = () => {
   // Handle Email/Password Login
   const onSubmit = async (data) => {
     try {
-      await loginUser(data.email, data.password).then((res) => {
-        Swal.fire({
-          icon: "success",
-          title: "Log In Successful!",
-          timer: 1500,
-          showConfirmButton: false,
-        });
-        reset();
-        navigate("/");
+      const { user } = await loginUser(data.email, data.password);
+      if (!user.emailVerified) {
+        // Firebase limits how often this email can be sent, so ignore a failure
+        await verifyEmail().catch(() => {});
+        await logOut();
+        Swal.fire(
+          "Verify your email",
+          "Open the link we sent to your email, then log in again.",
+          "info"
+        );
+        return;
+      }
+      Swal.fire({
+        icon: "success",
+        title: "Log In Successful!",
+        timer: 1500,
+        showConfirmButton: false,
       });
+      reset();
+      navigate("/");
     } catch (err) {
       Swal.fire("Error", "Invalid email or password!", "error");
     }
