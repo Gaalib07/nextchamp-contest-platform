@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: dark --default, light;
+}
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
