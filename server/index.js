@@ -51,12 +51,19 @@ const pickContestFields = (body = {}) =>
       .map((field) => [field, body[field]])
   );
 
-// Hide other participants' emails and submitted tasks
-const hideParticipants = (contest, email) => ({
+// Remove everyone's email and submitted task, except the caller's own
+const hidePrivateData = ({ creatorEmail, ...contest }, email) => ({
   ...contest,
   participants: (contest.participants || []).map((p) =>
     email && p.email === email ? p : { name: p.name, image: p.image }
   ),
+  ...(contest.winner && {
+    winner: contest.winner.map((w) =>
+      email && w.email === email
+        ? w
+        : { name: w.name, image: w.image, declaredAt: w.declaredAt }
+    ),
+  }),
 });
 
 const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
@@ -95,6 +102,44 @@ async function run() {
         }
         next();
       };
+
+    // For public routes: a missing or expired token means a visitor, not an error
+    const loadViewer = async (req, res, next) => {
+      const token = req.headers.authorization?.split(" ")[1];
+      if (!token) {
+        return next();
+      }
+      try {
+        const decoded = await admin.auth().verifyIdToken(token);
+        req.decoded_email = decoded.email;
+      } catch (error) {
+        return next();
+      }
+      await loadRole(req, res, next);
+    };
+
+    // Creators are shown by name, so their email can stay private
+    const addCreatorNames = async (contests) => {
+      const emails = [...new Set(contests.map((c) => c.creatorEmail))];
+      const creators = await userCollection
+        .find({ email: { $in: emails } })
+        .project({ email: 1, name: 1 })
+        .toArray();
+      const names = new Map(creators.map((c) => [c.email, c.name]));
+      return contests.map((c) => ({
+        ...c,
+        creatorName: names.get(c.creatorEmail) || "NextChamp creator",
+      }));
+    };
+
+    // Admins and the contest's creator get the full contest
+    const contestsFor = async (req, contests) =>
+      (await addCreatorNames(contests)).map((contest) =>
+        req.role === "admin" ||
+        (req.decoded_email && contest.creatorEmail === req.decoded_email)
+          ? contest
+          : hidePrivateData(contest, req.decoded_email)
+      );
 
     /////////////////////////Users apis here//////////////////////
     // Admins can list everyone, other users can only read their own record
@@ -146,13 +191,16 @@ async function run() {
     );
 
     ////////////////////CONTEST APIS HERE///////////////////////
-    app.get("/contests", async (req, res) => {
+    app.get("/contests", loadViewer, async (req, res) => {
       const creatorEmail = req.query.creatorEmail;
       const limit = parseInt(req.query.limit);
       const search = req.query.search;
 
       const query = {};
       if (creatorEmail) {
+        if (req.role !== "admin" && creatorEmail !== req.decoded_email) {
+          return res.status(403).send({ message: "forbidden access" });
+        }
         query.creatorEmail = creatorEmail;
       }
 
@@ -169,30 +217,19 @@ async function run() {
         cursor = cursor.limit(limit);
       }
       const result = await cursor.toArray();
-      res.send(result.map((contest) => hideParticipants(contest)));
+      res.send(await contestsFor(req, result));
     });
 
-    // Public, but only the contest's creator and admins see the submissions
-    app.get("/contests/:id", async (req, res) => {
+    // Public, but only the contest's creator and admins see emails and submissions
+    app.get("/contests/:id", loadViewer, async (req, res) => {
       const query = { _id: new ObjectId(req.params.id) };
       const contest = await contestCollection.findOne(query);
       if (!contest) {
         return res.status(404).send({ message: "Contest not found" });
       }
 
-      if (!req.headers.authorization) {
-        return res.send(hideParticipants(contest));
-      }
-
-      await verifyFBToken(req, res, () =>
-        loadRole(req, res, () => {
-          const canSeeAll =
-            req.role === "admin" || contest.creatorEmail === req.decoded_email;
-          res.send(
-            canSeeAll ? contest : hideParticipants(contest, req.decoded_email)
-          );
-        })
-      );
+      const [result] = await contestsFor(req, [contest]);
+      res.send(result);
     });
 
     // Admins can delete any contest, creators only their own pending ones
@@ -242,7 +279,7 @@ async function run() {
       const result = await contestCollection
         .find({ "winner.email": email })
         .toArray();
-      res.send(result.map((contest) => hideParticipants(contest, email)));
+      res.send(await contestsFor(req, result));
     });
 
     // Creators can edit their own contest until an admin approves it
@@ -324,7 +361,7 @@ async function run() {
       const result = await contestCollection
         .find({ "participants.email": email })
         .toArray();
-      res.send(result.map((contest) => hideParticipants(contest, email)));
+      res.send(await contestsFor(req, result));
     });
 
     app.patch("/submit-task/:id", verifyFBToken, async (req, res) => {

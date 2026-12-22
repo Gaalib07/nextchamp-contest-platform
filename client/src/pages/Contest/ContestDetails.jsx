@@ -191,7 +191,7 @@ const ContestDetails = () => {
               <UserCircle size={26} />
               Hosted by{" "}
               <span className="font-bold text-purple-300">
-                {contest.creatorEmail}
+                {contest.creatorName}
               </span>
             </p>
           </div>
@@ -285,7 +285,6 @@ const ContestDetails = () => {
               <p className="text-2xl font-bold text-purple-300">
                 {winner.name}
               </p>
-              <p className="text-xl text-gray-300">{winner.email}</p>
             </div>
           )}
 

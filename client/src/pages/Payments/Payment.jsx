@@ -250,7 +250,7 @@ const Payment = () => {
                 <div>
                   <p className="text-gray-400 text-sm">Hosted by</p>
                   <p className="text-white font-semibold">
-                    {contest.creatorEmail}
+                    {contest.creatorName}
                   </p>
                 </div>
               </div>

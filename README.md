@@ -71,7 +71,7 @@ Register an account in the app, then set its `role` to `admin` in the `users` co
 
 | Method | Route | Access |
 | --- | --- | --- |
-| GET | `/contests`, `/contests/:id` | Public. Submissions are visible only to the contest's creator and admins |
+| GET | `/contests`, `/contests/:id` | Public. Emails and submissions are visible only to the contest's creator and admins |
 | POST | `/contests` | Creator, admin |
 | PUT | `/contests/:id` | The contest's creator, while pending |
 | PATCH | `/contests/:id` | Admin (approve or reject) |

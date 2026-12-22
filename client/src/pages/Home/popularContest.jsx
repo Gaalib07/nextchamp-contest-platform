@@ -115,7 +115,7 @@ const PopularContest = () => {
                     <span className="font-semibold text-purple-400 flex items-center gap-1">
                       <UserCircle size={15} /> Creator:
                     </span>
-                    <span>{contest.creatorEmail || "Unknown"}</span>
+                    <span>{contest.creatorName || "Unknown"}</span>
                   </div>
 
                   <div className="flex justify-between text-gray-300">
