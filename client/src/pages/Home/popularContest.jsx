@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import {
   Trophy,
-  DollarSign,
+  Ticket,
   CalendarDays,
   Code2,
   Users,
@@ -82,7 +82,7 @@ const PopularContest = () => {
                 </span>
 
                 <div className="bg-gradient-to-r from-amber-500 to-orange-600 text-white px-6 py-3 rounded-2xl font-black text-lg shadow-2xl flex items-center gap-2 pointer-events-auto">
-                  <Trophy size={22} />$
+                  <Trophy size={22} />৳
                   {parseInt(contest.prize).toLocaleString()}
                 </div>
               </div>
@@ -134,8 +134,8 @@ const PopularContest = () => {
                 {/* Entry + Deadline */}
                 <div className="flex justify-between items-center mb-7 text-sm">
                   <div className="flex items-center gap-2 text-green-400 font-semibold">
-                    <DollarSign size={19} />
-                    Entry: {contest.price}
+                    <Ticket size={19} />
+                    Entry: ৳{contest.price}
                   </div>
                   <div className="flex items-center gap-2 text-gray-300">
                     <CalendarDays size={18} />

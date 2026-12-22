@@ -107,8 +107,8 @@ const ApproveContest = () => {
                   <td className="px-3 py-2">{index + 1}</td>
                   <td className="px-3 py-2">{contest.name}</td>
                   <td className="px-3 py-2 capitalize">{contest.type}</td>
-                  <td className="px-3 py-2">{contest.price}</td>
-                  <td className="px-3 py-2">{contest.prize}</td>
+                  <td className="px-3 py-2">৳{contest.price}</td>
+                  <td className="px-3 py-2">৳{contest.prize}</td>
                   <td className="px-3 py-2">
                     {new Date(contest.deadline).toLocaleDateString()}
                   </td>
@@ -163,8 +163,8 @@ const ApproveContest = () => {
 
             <div className="text-sm space-y-1">
               <p>Type: {contest.type}</p>
-              <p>Price: {contest.price}</p>
-              <p>Prize: {contest.prize}</p>
+              <p>Entry Fee: ৳{contest.price}</p>
+              <p>Prize: ৳{contest.prize}</p>
               <p>Deadline: {new Date(contest.deadline).toLocaleDateString()}</p>
               <p>Status: {contest.status}</p>
             </div>

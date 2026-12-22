@@ -199,10 +199,12 @@ const MyContests = () => {
 
               {/* Price */}
               <div className="flex flex-col">
-                <label className="mb-1 font-semibold">Price</label>
+                <label className="mb-1 font-semibold">Entry Fee (৳)</label>
                 <input
                   type="number"
                   name="price"
+                  min="80"
+                  required
                   defaultValue={selectedContest.price}
                   className="input input-bordered w-full bg-gray-800 text-gray-100"
                 />
@@ -210,7 +212,7 @@ const MyContests = () => {
 
               {/* Prize */}
               <div className="flex flex-col">
-                <label className="mb-1 font-semibold">Prize</label>
+                <label className="mb-1 font-semibold">Prize (৳)</label>
                 <input
                   type="number"
                   name="prize"

@@ -12,6 +12,7 @@ import {
   Lock,
   CheckCircle,
 } from "lucide-react";
+import Swal from "sweetalert2";
 import Loader from "../../components/Loader";
 
 const Payment = () => {
@@ -84,9 +85,19 @@ const Payment = () => {
       contestId: contest._id,
     };
 
-    const res = await axiosSecure.post("/create-checkout-session", paymentInfo);
-    
-    window.location.href = res.data.url;
+    try {
+      const res = await axiosSecure.post(
+        "/create-checkout-session",
+        paymentInfo
+      );
+      window.location.href = res.data.url;
+    } catch (err) {
+      Swal.fire({
+        icon: "error",
+        title: "Payment could not start",
+        text: err.response?.data?.message || "Please try again later.",
+      });
+    }
   };
   return (
     <div className="min-h-screen bg-gray-950 py-12 px-4 sm:px-6 lg:px-8">

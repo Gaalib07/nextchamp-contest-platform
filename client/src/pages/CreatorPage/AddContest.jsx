@@ -119,21 +119,24 @@ const AddContest = () => {
 
         {/* Price */}
         <div>
-          <label className="block mb-1">Price</label>
+          <label className="block mb-1">Entry Fee (৳)</label>
           <input
             type="number"
-            {...register("price", { required: true })}
+            min="80"
+            {...register("price", { required: true, min: 80 })}
             className="w-full p-3 rounded-lg bg-gray-800 border border-gray-600"
-            placeholder="Entry price"
+            placeholder="80 or more"
           />
           {errors.price && (
-            <p className="text-red-400 text-sm mt-1">Price is required</p>
+            <p className="text-red-400 text-sm mt-1">
+              Entry fee must be at least ৳80
+            </p>
           )}
         </div>
 
         {/* Prize Money */}
         <div>
-          <label className="block mb-1">Prize Money</label>
+          <label className="block mb-1">Prize Money (৳)</label>
           <input
             type="number"
             {...register("prize", { required: true })}

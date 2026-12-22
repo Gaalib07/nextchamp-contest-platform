@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import { AuthContext } from "../../Provider/AuthProvider";
 import { motion } from "framer-motion";
-import { Trophy, Calendar, DollarSign, Clock } from "lucide-react";
+import { Trophy, Calendar, Ticket, Clock } from "lucide-react";
 import Loader from "../../components/Loader";
 
 const MyWinningContest = () => {
@@ -87,7 +87,7 @@ const MyWinningContest = () => {
                 <div className="absolute top-0 right-0 bg-gradient-to-bl from-yellow-400 to-amber-600 text-black font-bold px-10 py-4 rounded-bl-3xl z-10 shadow-xl">
                   <span className="flex items-center gap-2">
                     <Trophy className="w-6 h-6" />
-                    ${contest.prize}
+                    ৳{contest.prize}
                   </span>
                 </div>
 
@@ -108,8 +108,8 @@ const MyWinningContest = () => {
 
                   <div className="space-y-3 text-sm">
                     <div className="flex items-center gap-3">
-                      <DollarSign className="w-5 h-5 text-green-400" />
-                      <span>Entry Fee: ${contest.price}</span>
+                      <Ticket className="w-5 h-5 text-green-400" />
+                      <span>Entry Fee: ৳{contest.price}</span>
                     </div>
 
                     <div className="flex items-center gap-3">

@@ -62,6 +62,13 @@ const pickContestFields = (body = {}) =>
       .map((field) => [field, body[field]])
   );
 
+// Entry fees are in taka. Stripe refuses card payments worth less than about
+// 0.50 US dollars (roughly 62 taka in December 2026), so 80 leaves room for
+// rate changes.
+const MIN_ENTRY_FEE = 80;
+
+const isValidFee = (price) => Number(price) >= MIN_ENTRY_FEE;
+
 // Remove everyone's email and submitted task, except the caller's own
 const hidePrivateData = ({ creatorEmail, ...contest }, email) => ({
   ...contest,
@@ -268,6 +275,11 @@ async function run() {
       loadRole,
       allowRoles("creator", "admin"),
       async (req, res) => {
+        if (!isValidFee(req.body?.price)) {
+          return res
+            .status(400)
+            .send({ message: "The entry fee must be at least ৳80" });
+        }
         const result = await contestCollection.insertOne({
           ...pickContestFields(req.body),
           creatorEmail: req.decoded_email,
@@ -298,6 +310,11 @@ async function run() {
 
     // Creators can edit their own contest until an admin approves it
     app.put("/contests/:id", verifyFBToken, async (req, res) => {
+      if (req.body?.price !== undefined && !isValidFee(req.body.price)) {
+        return res
+          .status(400)
+          .send({ message: "The entry fee must be at least ৳80" });
+      }
       const query = {
         _id: new ObjectId(req.params.id),
         creatorEmail: req.decoded_email,
@@ -431,12 +448,19 @@ async function run() {
       if (!contest) {
         return res.status(404).send({ message: "Contest not found" });
       }
+      if (!isValidFee(contest.price)) {
+        return res.status(400).send({
+          message:
+            "This contest can't take payments because its entry fee is below ৳80",
+        });
+      }
+      // Stripe counts taka in poisha
       const amount = Math.round(Number(contest.price) * 100);
       const session = await stripe.checkout.sessions.create({
         line_items: [
           {
             price_data: {
-              currency: "USD",
+              currency: "bdt",
               unit_amount: amount,
               product_data: {
                 name: contest.name,

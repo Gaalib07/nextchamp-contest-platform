@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react"; // ✅ useState added
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import {
   Trophy,
-  DollarSign,
+  Ticket,
   CalendarDays,
   Code2,
   Users,
@@ -186,7 +186,7 @@ const AllContest = () => {
 
                         <div className="flex justify-between items-center mb-7 text-sm">
                           <div className="flex items-center gap-2 text-green-400 font-semibold">
-                            <DollarSign size={19} />
+                            <Ticket size={19} />
                             Entry: ৳{contest.price}
                           </div>
                           <div className="flex items-center gap-2 text-gray-300">
