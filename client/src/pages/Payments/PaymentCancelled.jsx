@@ -54,7 +54,7 @@ const PaymentCancelled = () => {
                 </button>
               </Link>
 
-              <Link to="/popular-contests">
+              <Link to="/all-contest">
                 <button className="px-8 py-4 bg-gray-800/70 hover:bg-gray-800 border border-gray-700 text-white font-bold text-lg rounded-2xl transition-all duration-300">
                   Explore Contests
                 </button>

@@ -11,7 +11,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import FeaturesSection from "../../components/FeaturesSection";
 import FeedbackSection from "../../components/FeedbackSection";
 import { motion, AnimatePresence } from "framer-motion"; // ✅ framer-motion
@@ -21,6 +21,15 @@ const AllContest = () => {
   const axiosSecure = useAxiosSecure();
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
+
+  // Optional category from the URL, e.g. /all-contest?type=writing
+  const [searchParams] = useSearchParams();
+  const type = searchParams.get("type");
+  const [pagedType, setPagedType] = useState(type);
+  if (type !== pagedType) {
+    setPagedType(type);
+    setCurrentPage(1);
+  }
 
   const { data: contests = [], isLoading } = useQuery({
     queryKey: ["all-contests"],
@@ -36,6 +45,7 @@ const AllContest = () => {
   // Sort: First by prize descending, then deadline ascending
   const approvedContests = [...contests]
     .filter((c) => c.status === "approved")
+    .filter((c) => !type || c.type === type)
     .sort((a, b) => b.prize - a.prize) // highest prize first
     .sort((a, b) => new Date(a.deadline) - new Date(b.deadline)); 
 
@@ -69,6 +79,17 @@ const AllContest = () => {
             Join the hottest competitions running right now! ({totalItems}{" "}
             total)
           </p>
+          {type && (
+            <p className="mt-4 text-gray-300">
+              Category: {type.replaceAll("-", " ")}{" "}
+              <Link
+                to="/all-contest"
+                className="ml-2 text-purple-400 underline hover:text-purple-300"
+              >
+                Show all
+              </Link>
+            </p>
+          )}
         </div>
 
         {/* Contest Grid with Animation */}
@@ -250,7 +271,9 @@ const AllContest = () => {
           </>
         ) : (
           <div className="text-center py-24 text-gray-500 text-xl">
-            No approved contests available right now.
+            {type
+              ? "No contests in this category right now."
+              : "No approved contests available right now."}
           </div>
         )}
       </div>

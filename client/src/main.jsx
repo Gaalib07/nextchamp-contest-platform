@@ -30,6 +30,12 @@ import Error404 from "./components/ErrorPage.jsx";
 import SupportSection from "./components/SupportSection.jsx";
 import PrivateRoute from "./pages/PrivateRoute/PrivateRoute.jsx";
 import MyWinningContest from "./pages/UserPage/MyWinningContest.jsx";
+import About from "./pages/Info/About.jsx";
+import Contact from "./pages/Info/Contact.jsx";
+import Privacy from "./pages/Info/Privacy.jsx";
+import Terms from "./pages/Info/Terms.jsx";
+import Faq from "./pages/Info/Faq.jsx";
+import Winners from "./pages/Info/Winners.jsx";
 
 const router = createBrowserRouter([
   {
@@ -71,6 +77,30 @@ const router = createBrowserRouter([
       {
         path: "support-section",
         Component: SupportSection,
+      },
+      {
+        path: "/about",
+        Component: About,
+      },
+      {
+        path: "/contact",
+        Component: Contact,
+      },
+      {
+        path: "/privacy",
+        Component: Privacy,
+      },
+      {
+        path: "/terms",
+        Component: Terms,
+      },
+      {
+        path: "/faq",
+        Component: Faq,
+      },
+      {
+        path: "/winners",
+        Component: Winners,
       },
     ],
   },

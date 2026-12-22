@@ -135,7 +135,7 @@ const ContestDetails = () => {
     <div className="min-h-screen bg-gray-950 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
         {/* Back Button */}
-        <Link to="/popular-contests">
+        <Link to="/all-contest">
           <button className="mb-10 flex items-center gap-3 text-gray-400 hover:text-purple-400 transition-all duration-300 group">
             <ArrowLeft
               size={24}

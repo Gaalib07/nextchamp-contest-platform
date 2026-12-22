@@ -76,8 +76,8 @@ const Footer = () => {
             <h3 className="text-lg font-semibold mb-5 text-white">Quick Links</h3>
             <ul className="space-y-3">
               <li><Link to="/" className="hover:text-purple-400 transition">Home</Link></li>
-              <li><Link to="/contests" className="hover:text-purple-400 transition">All Contests</Link></li>
-              <li><Link to="/create-contest" className="hover:text-purple-400 transition">Create Contest</Link></li>
+              <li><Link to="/all-contest" className="hover:text-purple-400 transition">All Contests</Link></li>
+              <li><Link to="/dashboard/add-contest" className="hover:text-purple-400 transition">Create Contest</Link></li>
               <li><Link to="/winners" className="hover:text-purple-400 transition">Winners</Link></li>
               <li><Link to="/faq" className="hover:text-purple-400 transition">FAQ</Link></li>
             </ul>
@@ -87,11 +87,11 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-semibold mb-5 text-white">Categories</h3>
             <ul className="space-y-3">
-              <li><a href="#" className="hover:text-purple-400 transition">Graphic Design</a></li>
-              <li><a href="#" className="hover:text-purple-400 transition">Video Editing</a></li>
-              <li><a href="#" className="hover:text-purple-400 transition">Photography</a></li>
-              <li><a href="#" className="hover:text-purple-400 transition">Writing</a></li>
-              <li><a href="#" className="hover:text-purple-400 transition">Web Development</a></li>
+              <li><Link to="/all-contest?type=graphic-design" className="hover:text-purple-400 transition">Graphic Design</Link></li>
+              <li><Link to="/all-contest?type=videography" className="hover:text-purple-400 transition">Video Editing</Link></li>
+              <li><Link to="/all-contest?type=photography" className="hover:text-purple-400 transition">Photography</Link></li>
+              <li><Link to="/all-contest?type=writing" className="hover:text-purple-400 transition">Writing</Link></li>
+              <li><Link to="/all-contest?type=web-development" className="hover:text-purple-400 transition">Web Development</Link></li>
             </ul>
           </div>
 
@@ -109,7 +109,7 @@ const Footer = () => {
 
         {/* Copyright */}
         <div className="mt-12 pt-8 border-t border-gray-800 text-center text-gray-500 text-sm">
-          <p>&copy; {currentYear} ContestHub. All rights reserved. Made by AA Gaalib.</p>
+          <p>&copy; {currentYear} NextChamp. All rights reserved. Made by AA Gaalib.</p>
         </div>
       </div>
     </footer>

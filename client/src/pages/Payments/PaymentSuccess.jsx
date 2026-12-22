@@ -66,7 +66,7 @@ const PaymentSuccess = () => {
               </button>
             </Link>
 
-            <Link to="/popular-contests">
+            <Link to="/all-contest">
               <button className="px-10 py-5 bg-gray-800/70 hover:bg-gray-800 border border-gray-700 text-white font-bold text-xl rounded-2xl transition-all duration-300 flex items-center gap-3">
                 Explore More Contests
                 <Sparkles size={24} />
